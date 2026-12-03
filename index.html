@@ -133,6 +133,10 @@ html.pre-lock{overflow:hidden}
   html .bbub{right:84px;bottom:calc(34px + env(safe-area-inset-bottom,0px))}
   html body:has(.dock.show) .bbub{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 }
+/* 14a: no text under 12px on phones */
+@media (max-width:760px){
+  html body .lab,html body .mode,html body .hud small,html body .tile .ch,html body .rules span,html body p.sim,html body .opp .lv,html body .beat small,html body .opp .tap,html body .pow .k,html body .tc .k,html body .chips span,html body .chips em,html body #rpLv,html body .vid .du,html body .inside .k,html body #rpFlows button i,html body .lp .bw em,html body .lp .go,html body #lpCount,html body .ph .cls,html body .kit .kl,html body .kit span,html body .res .k,html body .direct small,html body .calbar span,html body .legal,html body .legal span,html body .legal a{font-size:12px!important}
+}
 /* very small phones (e.g. 320×568): keep the main button on one line and above the fold */
 @media (max-width:340px){
   .hero-cta .btn:not(.ghost){font-size:.74rem;padding:15px 10px;letter-spacing:0}
@@ -470,9 +474,11 @@ section{padding-block:clamp(70px,10vw,130px)}
 .lps .lp.feat .shot{aspect-ratio:16/10;height:auto;min-height:0}
 .lps .lp.feat .lb{justify-content:flex-start;padding:14px 16px 16px}.lps .lp.feat .lb b{font-size:1.08rem}
 .lpnav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px}
-.lpdots{display:flex;gap:6px;flex-wrap:wrap}
-.lpdots button{width:8px;height:8px;border-radius:99px;border:0;padding:0;background:var(--line);cursor:pointer;transition:width .25s,background .25s}
-.lpdots button[aria-current="true"]{width:24px;background:var(--sun)}
+.lpdots{display:flex;gap:0;flex-wrap:wrap}
+.lpdots button{position:relative;width:24px;height:24px;border-radius:8px;border:0;padding:0;background:none;cursor:pointer;transition:width .25s}
+.lpdots button::before{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:99px;background:var(--line);transform:translate(-50%,-50%);transition:width .25s,background .25s}
+.lpdots button[aria-current="true"]{width:32px}
+.lpdots button[aria-current="true"]::before{width:24px;background:var(--sun)}
 .lpctl{display:flex;align-items:center;gap:10px}
 .lpctl span{font-family:var(--mono);font-size:.74rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .lpctl button{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font-size:1.1rem;cursor:pointer}
