@@ -1588,11 +1588,11 @@ setBiz('salon');
 const bot=$('#bloomieBtn'), bbub=$('#bbub'), blImg=$('#blImg'), blHead=$('#blHead');
 const BL={wave:[1260,'bloomie-wave.webp'],hello:[1260,'bloomie-hello.webp'],giggle:[1430,'bloomie-giggle.webp'],dance:[1440,'bloomie-dance.webp'],spin:[1600,'bloomie-spin.webp'],thanks:[1760,'bloomie-thanks.webp']};
 const BL_STATIC=blImg.src, blobs={};
-function blPreload(keys){ keys.forEach(k=>{ if(blobs[k]) return; try{ fetch(BL[k][1]).then(r=>r.ok?r.blob():null).then(b=>{ if(b) blobs[k]=b }).catch(()=>{}) }catch(e){} }) }
-function blRest(img){ clearTimeout(img._t); img.src=BL_STATIC; if(img._u){ URL.revokeObjectURL(img._u); img._u=null } }
+function blPreload(keys){ keys.forEach(k=>{ if(blobs[k]) return; try{ fetch(BL[k][1]).then(r=>r.ok?r.blob():null).then(b=>{ if(!b) return; const fr=new FileReader(); fr.onload=()=>{ blobs[k]=fr.result }; fr.readAsDataURL(b) }).catch(()=>{}) }catch(e){} }) }
+function blRest(img){ clearTimeout(img._t); img.src=BL_STATIC }
 /* plays an animation from its first frame, then goes back to the still pose */
 function blPlay(img,k,loops){ if(reduce||!img) return; loops=loops||1; let url=BL[k][1];
-  blRest(img); if(blobs[k]){ url=URL.createObjectURL(blobs[k]); img._u=url }
+  blRest(img); if(blobs[k]) url=blobs[k];
   img.src=url; img._k=k; if(loops!==Infinity) img._t=setTimeout(()=>blRest(img),BL[k][0]*loops) }
 let bubT=null;
 function hideBub(){ bbub.classList.remove('show'); clearTimeout(bubT) }
