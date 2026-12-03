@@ -120,6 +120,28 @@ html.pre-lock{overflow:hidden}
 @font-face { font-family: 'Space Mono'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/space-mono-latin-i7dMIFZifjKcF5UAWdDRaPpZUFWaHg.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 </style>
 <link rel="preload" as="image" href="images/maribeth-hero.webp" fetchpriority="high">
+<style>
+/* 20a: one main action in the hero; the demo is a quiet text link */
+.hero-cta .btn.ghost{background:none;box-shadow:none;padding:13px 6px;font-size:.8rem;color:var(--muted);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.hero-cta .btn.ghost:hover,.hero-cta .btn.ghost:active{color:var(--ink);transform:none;box-shadow:none}
+/* 20b / 14c: smaller Bloomie on phones so it never sits on the main button */
+@media (max-width:760px){
+  .hero-cta .btn.ghost{width:auto;align-self:center}
+  html .bloomie{width:72px;height:72px;right:6px;bottom:calc(14px + env(safe-area-inset-bottom,0px));transition:transform .5s cubic-bezier(.34,1.7,.5,1),bottom .25s ease-out}
+  html body:has(.dock.show) .bloomie{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  html .bloomie .dot{right:10px;top:6px}
+  html .bbub{right:84px;bottom:calc(34px + env(safe-area-inset-bottom,0px))}
+  html body:has(.dock.show) .bbub{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+}
+/* very small phones (e.g. 320×568): keep the main button on one line and above the fold */
+@media (max-width:340px){
+  .hero-cta .btn:not(.ghost){font-size:.74rem;padding:15px 10px;letter-spacing:0}
+  #play .hero-sub{font-size:.92rem;margin-top:14px}
+  #play h1.disp{font-size:1.8rem}
+  html:not(.mb-scrolled) .bloomie,html:not(.mb-scrolled) .bbub{opacity:0;visibility:hidden}
+}
+</style>
+<script>addEventListener('scroll',function f(){ if(scrollY>120){ document.documentElement.classList.add('mb-scrolled'); removeEventListener('scroll',f) } },{passive:true})</script>
 </head>
 <body>
 <div id="pre" role="status" aria-label="Loading">
