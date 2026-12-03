@@ -343,11 +343,21 @@ footer p{font-size:14px}
   document.querySelectorAll(".rv").forEach(el => io.observe(el));
 
   // form
+  function mbCheck(f,n,m){
+    let er=f.querySelector(".ferr");
+    if(!er){ er=document.createElement("p"); er.className="ferr"; er.setAttribute("role","alert"); er.style.cssText="margin:10px 0 0;font-size:.9rem;font-weight:600;color:inherit;border-left:3px solid #c0392b;padding-left:10px"; const b=f.querySelector('button[type=submit],button:not([type])'); b?b.insertAdjacentElement("beforebegin",er):f.appendChild(er); }
+    const bad=(el,msg)=>{ [n,m].forEach(x=>x.removeAttribute("aria-invalid")); el.setAttribute("aria-invalid","true"); er.id=er.id||("ferr-"+f.id); el.setAttribute("aria-describedby",er.id); er.textContent=msg; er.hidden=false; el.focus(); return false; };
+    if(!n.value.trim()) return bad(n,"Please add your name.");
+    const v=m.value.trim(), d=v.replace(/\D/g,"");
+    if(!v) return bad(m,"Please add your mobile number.");
+    if(/[^0-9+()\-.\s]/.test(v) || d.length<7 || d.length>15) return bad(m,"Please check your mobile number (digits only, at least 7).");
+    [n,m].forEach(x=>{x.removeAttribute("aria-invalid");x.removeAttribute("aria-describedby")}); er.hidden=true; return true;
+  }
   const f = document.getElementById("form");
   f.addEventListener("submit", e => {
     e.preventDefault();
     const n = document.getElementById("n"), m = document.getElementById("m");
-    if(!n.value.trim()) return n.focus(); if(!m.value.trim()) return m.focus();
+    if(!mbCheck(f,n,m)) return;
     const g = f.querySelector("[name=g]:checked").value, t = f.querySelector("[name=t]:checked").value;
     document.getElementById("okT").textContent = `${n.value.trim()}, a coach will text you within the hour to book an intro session for ${t}. Goal noted: ${g}.`;
     f.classList.add("sent");
